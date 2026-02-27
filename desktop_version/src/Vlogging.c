@@ -1,3 +1,4 @@
+
 #include "Vlogging.h"
 
 #include <stdarg.h>
@@ -153,7 +154,7 @@ SDL_PRINTF_VARARG_FUNC(1) void vlog_warn(const char* text, ...)
     fprintf(stderr, " ");
 
     va_start(list, text);
-    vfprintf(stderr, text, list);
+    vfprintf(stderr, "%s", text); // Use a constant format string
     va_end(list);
 
     fputc('\n', stderr);
@@ -180,7 +181,7 @@ SDL_PRINTF_VARARG_FUNC(1) void vlog_error(const char* text, ...)
     fprintf(stderr, " ");
 
     va_start(list, text);
-    vfprintf(stderr, text, list);
+    vfprintf(stderr, "%s", text); // Use a constant format string
     va_end(list);
 
     fputc('\n', stderr);
